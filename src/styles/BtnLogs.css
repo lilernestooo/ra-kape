@@ -1,0 +1,120 @@
+.button-wrapper {
+  position: relative;
+  width: 100%;
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-log-custom {
+  position: relative;
+  width: 100%;
+  background-color: #3e2723; /* Deep Espresso */
+  color: #fff3e0; /* Cream Text */
+  border: 1px solid #8d6e63;
+  padding: 16px;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  z-index: 2;
+  outline: none;
+}
+
+/* Eye-catchy hover: Brighter border and slight glow */
+.btn-log-custom:hover:not(:disabled) {
+  background-color: #2b1b17;
+  color: #ffffff;
+  border-color: #fff3e0;
+  box-shadow: 0 0 20px rgba(141, 110, 99, 0.6), inset 0 0 10px rgba(255, 243, 224, 0.1);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.btn-log-custom:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Terminal Prefix (the ">" symbol) */
+.terminal-prefix {
+  color: #8d6e63;
+  margin-right: 10px;
+  transition: color 0.3s;
+  text-shadow: 0 0 5px rgba(141, 110, 99, 0.5);
+}
+
+.btn-log-custom:hover .terminal-prefix {
+  color: #4caf50; /* Turns green on hover like a successful scan */
+  text-shadow: 0 0 8px rgba(76, 175, 80, 0.8);
+}
+
+/* Scanning Light Effect */
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 243, 224, 0.2),
+    transparent
+  );
+  transform: skewX(-30deg);
+}
+
+.btn-log-custom:hover .scan-line {
+  animation: scan 2s infinite ease-in-out;
+}
+
+@keyframes scan {
+  0% { left: -120%; }
+  100% { left: 120%; }
+}
+
+/* The Background Glow (The Radar Pulse) */
+.button-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 105%;
+  height: 110%;
+  background: radial-gradient(circle, rgba(141, 110, 99, 0.4) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  filter: blur(15px);
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.btn-log-custom:hover + .button-glow {
+  opacity: 1;
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+  0% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.4; }
+  50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.7; }
+  100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.4; }
+}
+
+/* Style for the DECRYPTING (Loading) State */
+.loading-active {
+  border-color: #4caf50 !important;
+  color: #4caf50 !important;
+  background-color: #1b100e !important;
+  animation: flicker 0.15s infinite; /* Secret mission glitch effect */
+}
+
+@keyframes flicker {
+  0% { opacity: 1; }
+  50% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
+
+.btn-log-custom:disabled {
+  cursor: wait;
+}

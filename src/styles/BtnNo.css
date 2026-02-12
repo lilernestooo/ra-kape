@@ -1,0 +1,121 @@
+/* Container handles the jumping movement */
+.no-button-wrapper {
+  display: inline-block;
+  pointer-events: auto;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  will-change: left, top;
+  z-index: 1001;
+}
+
+/* The Button Styling */
+.btn-no-elusive {
+  background-color: #f44336;
+  color: white;
+  border: 2px solid #b71c1c;
+  padding: 10px 25px;
+  font-weight: 800;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 0px #b71c1c;
+  font-family: 'Courier New', Courier, monospace;
+  white-space: nowrap;
+  pointer-events: auto;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+/* Vibrating animation */
+.btn-no-elusive:hover {
+  animation: shake 0.15s infinite;
+  background-color: #d32f2f;
+}
+
+@keyframes shake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  25% { transform: translate(-1px, -1px) rotate(-1deg); }
+  50% { transform: translate(-2px, 0px) rotate(1deg); }
+  75% { transform: translate(2px, 1px) rotate(0deg); }
+  100% { transform: translate(1px, -1px) rotate(-1deg); }
+}
+
+/* Additional state for when button is dodging */
+.dodging {
+  animation: dodge-pulse 0.3s ease-out;
+}
+
+@keyframes dodge-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* ===== TAUNT POPUP STYLING ===== */
+.taunt-popup {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 16px;
+  font-family: 'Arial', sans-serif;
+  box-shadow: 
+    0 8px 20px rgba(255, 82, 82, 0.4),
+    0 0 30px rgba(255, 107, 107, 0.3),
+    inset 0 -2px 10px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  white-space: nowrap;
+  animation: popup-appear 1.5s ease-out forwards;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Complete popup lifecycle animation */
+@keyframes popup-appear {
+  0% {
+    transform: translate(-50%, -120%) scale(0) rotate(-10deg);
+    opacity: 0;
+  }
+  20% {
+    transform: translate(-50%, -120%) scale(1.15) rotate(5deg);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(-50%, -120%) scale(1) rotate(0deg);
+  }
+  35% {
+    transform: translate(-50%, -120%) scale(1) rotate(-2deg);
+  }
+  40% {
+    transform: translate(-50%, -120%) scale(1) rotate(2deg);
+  }
+  45% {
+    transform: translate(-50%, -120%) scale(1) rotate(0deg);
+  }
+  85% {
+    transform: translate(-50%, -120%) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -140%) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* Add a little arrow pointing down */
+.taunt-popup::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #ff5252;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}

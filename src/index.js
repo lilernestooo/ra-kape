@@ -1,8 +1,13 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
+import 'bootstrap/dist/css/bootstrap.min.css'; // <-- Bootstrap CSS imported first
+import emailjs from '@emailjs/browser'; // Import the library
+import './styles/global.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+
+// The fixed line:
+emailjs.init(process.env.REACT_APP_EMAILJS_PUBLIC_KEY);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
